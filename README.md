@@ -1,24 +1,12 @@
 # CI/CD Pipeline using Jenkins, Maven, Docker & Amazon EKS
 
-A small Java web application packaged as a WAR file and deployed to Kubernetes on Amazon EKS using a Jenkins Declarative Pipeline.
-
-> **Project provenance:** This is a reconstructed portfolio version based on the implementation notes supplied by the author. The sample web application and repository files were recreated for documentation. The original lab was practised using the Ashok IT learning material referenced below. This reconstructed version has not been freshly deployed end-to-end.
+A small Java web application packaged as a WAR file and deployed to Kubernetes on Amazon EKS using a Jenkins Pipeline.
 
 ## Project workflow
 
-```mermaid
-flowchart TD
-    A[Developer] --> B[GitHub Repository]
-    B --> C[Jenkins Pipeline]
-    C --> D[Maven Build]
-    D --> E[Docker Image Build]
-    E --> F[Docker Hub Push]
-    F --> G[Amazon EKS]
-    G --> H[Kubernetes Deployment]
-    H --> I[Pods running Tomcat]
-    I --> J[Kubernetes LoadBalancer Service]
-    J --> K[Application Endpoint]
-```
+## Architecture Diagram
+
+![CI/CD Architecture](representationaldiagram.png)
 
 ## CI/CD pipeline stages
 
