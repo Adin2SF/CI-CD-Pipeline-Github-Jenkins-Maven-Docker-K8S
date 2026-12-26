@@ -2,8 +2,6 @@
 
 A small Java web application packaged as a WAR file and deployed to Kubernetes on Amazon EKS using a Jenkins Pipeline.
 
-## Project workflow
-
 ## Architecture Diagram
 
 ![CI/CD Architecture](representationaldiagram.png)
@@ -61,6 +59,9 @@ Create a Jenkins **Username with password** credential:
 ### Jenkins pipeline job
 Create a Pipeline job connected to this GitHub repository. Set Script Path to `jenkins/Jenkinsfile`. The pipeline uses `checkout scm`, so Jenkins must be configured to check out this repository from source control.
 
+### Jenkins Console Output
+![Console Output](jenkinsbuild.png)
+
 ### EKS access
 The Jenkins host needs AWS CLI, compatible `kubectl`, an attached IAM role, and EKS/Kubernetes permissions to deploy to the cluster. Do not commit kubeconfig files, AWS keys, Docker tokens or other secrets. Avoid broad `AdministratorAccess`; use scoped permissions and EKS access/RBAC.
 
@@ -90,5 +91,5 @@ The Service uses `type: LoadBalancer`. Its external endpoint depends on the load
 
 ## Cleanup and AWS costs
 
-Delete the application resources with `kubectl delete -f kubernetes/`, then delete the EKS cluster and any EC2/networking resources created for the exercise. Check for leftover load balancers, NAT gateways, EBS volumes and network interfaces. AWS resources can continue to incur charges.
+Delete the application resources with `kubectl delete -f kubernetes/`, then delete the EKS cluster and any EC2/networking resources created for the exercise. Check for leftover load balancers, NAT gateways, EBS volumes and network interfaces.
 
