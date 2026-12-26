@@ -91,7 +91,7 @@ Create the Kubernetes cluster using `eksctl`.
 
 ```bash
 eksctl create cluster \
-  --name ashokit-cluster \
+  --name adi-cluster \
   --region ap-south-1 \
   --node-type t2.medium \
   --zones ap-south-1a,ap-south-1b
@@ -272,31 +272,9 @@ The application should now be accessible through the Kubernetes LoadBalancer ser
 
 ---
 
-## Project Execution Screenshots
+### Jenkins Pipeline – Console Output
 
-### 1. Jenkins Pipeline – Console Output
-
-The Jenkins console output provides execution logs for the pipeline stages and helps track the build process.
-
-![Jenkins Console Output](jenkinsbuild.png)
-
-### 2. Jenkins Pipeline – Stage View
-
-Add your successful Jenkins Stage View screenshot here to demonstrate the execution status of all five pipeline stages.
-
-### 3. Docker Hub Image
-
-Add a screenshot showing the Docker image and its published tags in Docker Hub.
-
-### 4. Kubernetes Deployment
-
-Add terminal output showing the EKS nodes, deployments and running pods.
-
-### 5. Application Running
-
-Add a browser screenshot showing the deployed application accessed through the LoadBalancer endpoint.
-
----
+![Jenkins Stage View](jenkinsbuild.png)
 
 ## Cleanup and AWS Cost Management
 
@@ -310,7 +288,7 @@ Delete the EKS cluster:
 
 ```bash
 eksctl delete cluster \
-  --name ashokit-cluster \
+  --name adi-cluster \
   --region ap-south-1
 ```
 
