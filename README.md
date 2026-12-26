@@ -303,11 +303,3 @@ Also check for remaining AWS resources such as:
 - Security Groups
 
 This helps prevent unnecessary AWS charges.
-
-## Important Implementation Notes
-
-- The original kubectl installation command uses an older version. Select a version compatible with your EKS cluster.
-- Use least-privilege IAM permissions rather than unrestricted administrator access.
-- Configure Docker Hub credentials securely through Jenkins Credentials.
-- Ensure Jenkins has the required AWS and Kubernetes permissions before running the deployment stage.
-- Never commit AWS access keys, passwords, tokens or other sensitive credentials to GitHub.
