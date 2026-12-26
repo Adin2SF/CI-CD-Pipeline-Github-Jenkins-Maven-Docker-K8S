@@ -104,6 +104,3 @@ The Service uses `type: LoadBalancer`. Its external endpoint depends on the load
 
 Delete the application resources with `kubectl delete -f kubernetes/`, then delete the EKS cluster and any EC2/networking resources created for the exercise. Check for leftover load balancers, NAT gateways, EBS volumes and network interfaces. AWS resources can continue to incur charges.
 
-## Learning reference
-
-The implementation was practised using [Ashok IT – DevOps Documents](https://github.com/ashokitschool/DevOps-Documents). This repository is a separately organised reconstruction with a newly created sample application.
