@@ -1,0 +1,82 @@
+pipeline {
+    agent any
+
+    tools {
+        maven 'Maven-3.9.9'
+    }
+
+    environment {
+        // Replace with your Docker Hub repository.
+        DOCKERHUB_REPOSITORY = 'alphanov/mavenwebapp'
+        IMAGE_TAG = "${BUILD_NUMBER}"
+    }
+
+    stages {
+        stage('Clone Repo') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Maven Build') {
+            steps {
+                sh 'mvn -f application/pom.xml clean package'
+            }
+        }
+
+        stage('Docker Image') {
+            steps {
+                sh '''
+                    docker build \
+                      -f docker/Dockerfile \
+                      -t "${DOCKERHUB_REPOSITORY}:${IMAGE_TAG}" \
+                      -t "${DOCKERHUB_REPOSITORY}:latest" \
+                      .
+                '''
+            }
+        }
+
+        stage('Image Push') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-credentials',
+                    usernameVariable: 'DOCKERHUB_USER',
+                    passwordVariable: 'DOCKERHUB_PASSWORD'
+                )]) {
+                    sh '''
+                        set +x
+                        printf '%s' "$DOCKERHUB_PASSWORD" |
+                          docker login --username "$DOCKERHUB_USER" --password-stdin
+
+                        docker push "${DOCKERHUB_REPOSITORY}:${IMAGE_TAG}"
+                        docker push "${DOCKERHUB_REPOSITORY}:latest"
+
+                        docker logout
+                    '''
+                }
+            }
+        }
+
+        stage('k8s deployment') {
+            steps {
+                sh '''
+                    sed "s|IMAGE_PLACEHOLDER|${DOCKERHUB_REPOSITORY}:${IMAGE_TAG}|g" \
+                      kubernetes/deployment.yaml | kubectl apply -f -
+
+                    kubectl apply -f kubernetes/service.yaml
+
+                    kubectl rollout status deployment/maven-web-app --timeout=180s
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'CI/CD pipeline completed successfully.'
+        }
+        failure {
+            echo 'Pipeline failed. Review the Jenkins console output.'
+        }
+    }
+}
