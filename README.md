@@ -272,7 +272,7 @@ The application should now be accessible through the Kubernetes LoadBalancer ser
 
 ---
 
-### Jenkins Pipeline – Console Output
+### Jenkins Pipeline
 
 ![Jenkins Stage View](jenkinsbuild.png)
 
