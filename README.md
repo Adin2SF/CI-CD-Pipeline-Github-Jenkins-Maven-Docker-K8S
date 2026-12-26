@@ -14,31 +14,6 @@ A small Java web application packaged as a WAR file and deployed to Kubernetes o
 4. **Image Push** – Jenkins authenticates to Docker Hub using Jenkins Credentials and pushes the image.
 5. **k8s deployment** – Jenkins applies the Kubernetes Deployment and Service manifests to the configured EKS cluster.
 
-## Repository structure
-
-```text
-.
-├── application/
-│   ├── pom.xml
-│   └── src/main/webapp/
-│       ├── index.jsp
-│       └── WEB-INF/web.xml
-├── jenkins/
-│   └── Jenkinsfile
-├── docker/
-│   └── Dockerfile
-├── kubernetes/
-│   ├── deployment.yaml
-│   └── service.yaml
-├── docs/
-│   ├── architecture.md
-│   ├── aws-eks-setup.md
-│   ├── jenkins-setup.md
-│   └── troubleshooting.md
-├── .gitignore
-└── README.md
-```
-
 ## Technologies
 
 Git, GitHub, Maven, Jenkins, Docker, Docker Hub, Kubernetes, Amazon EKS, AWS EC2, IAM, AWS CLI, `kubectl` and `eksctl`.
