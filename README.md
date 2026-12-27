@@ -7,16 +7,6 @@ A Java web application packaged as a WAR file and deployed to Kubernetes on Amaz
 
 ![CI/CD Architecture](representationaldiagram.png)
 
-## CI/CD Pipeline Workflow
-
-The Jenkins pipeline automates the following five stages:
-
-1. **Clone Repo** – Jenkins retrieves the application source code from GitHub.
-2. **Maven Build** – Maven compiles the application and packages it as `application/target/maven-web-app.war`.
-3. **Docker Image** – Docker builds a container image containing the application and Tomcat.
-4. **Image Push** – Jenkins authenticates with Docker Hub using Jenkins Credentials and pushes the Docker image.
-5. **Kubernetes Deployment** – Jenkins applies the Kubernetes Deployment and Service manifests to the Amazon EKS cluster.
-
 ## Technologies Used
 
 - **Cloud:** AWS EC2, Amazon EKS, IAM
@@ -30,7 +20,7 @@ The Jenkins pipeline automates the following five stages:
 
 ---
 
-## Infrastructure Setup and Configuration
+## Implementation
 
 This section describes the infrastructure and tool configuration required to implement the CI/CD pipeline.
 
@@ -248,8 +238,11 @@ Configure the pipeline to execute the following stages:
 | Clone Repo | Retrieve application source code from GitHub |
 | Maven Build | Compile the application and generate the WAR artifact |
 | Docker Image | Build a Docker image containing the application |
-| Image Push | Push the Docker image to Docker Hub |
 | Kubernetes Deployment | Deploy the application to Amazon EKS |
+
+### Jenkins Pipeline
+
+![Jenkins Stage View](jenkinsbuild.png)
 
 The Jenkins pipeline automates the application build, containerization, image publishing and Kubernetes deployment process.
 
@@ -270,10 +263,6 @@ http://<LOADBALANCER-ENDPOINT>/<CONTEXT-PATH>
 The application should now be accessible through the Kubernetes LoadBalancer service.
 
 ---
-
-### Jenkins Pipeline
-
-![Jenkins Stage View](jenkinsbuild.png)
 
 ## Cleanup and AWS Cost Management
 
