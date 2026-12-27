@@ -290,7 +290,8 @@ Retrieve the LoadBalancer DNS
 
 Access the application
 
-Open the LoadBalancer DNS name in your browser: http://<LOADBALANCER-DNS>
+Open the LoadBalancer DNS name in your browser
+http://<LOADBALANCER-DNS>
 
 Terminate the EC2 instances if they are no longer required.
 Also check for remaining AWS resources such as:
