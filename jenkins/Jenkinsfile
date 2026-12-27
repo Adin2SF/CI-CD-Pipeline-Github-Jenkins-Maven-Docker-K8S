@@ -34,9 +34,7 @@ pipeline {
         stage('K8s Deployment') {
             steps {
                 sh '''
-                    sed "s|IMAGE_PLACEHOLDER|alphanov/mavenwebapp|g" \
-                    kubernetes/deploy.yml | kubectl apply -f -
-
+                    kubectl apply -f kubernetes/deploy.yml
                     kubectl rollout status deployment/maven-web-app --timeout=180s
                 '''
             }
