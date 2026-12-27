@@ -1,7 +1,7 @@
 # CI/CD Pipeline using Jenkins, Maven, Docker & Amazon EKS
 
 ## Overview
-A Java web application packaged as a WAR file and deployed to Kubernetes on Amazon EKS using a Jenkins CI/CD Pipeline. This project demonstrates automated application building, Docker image creation, image publishing and Kubernetes deployment using AWS cloud infrastructure.
+This project demonstrates an end-to-end CI/CD workflow for deploying a Java web application on Amazon EKS using Jenkins, Maven, Docker and Kubernetes. Jenkins retrieves the source code from GitHub, builds the application using Maven and creates a Docker image. Kubernetes manages the application deployment on the EKS cluster and exposes it externally through an AWS LoadBalancer.
 
 ## Architecture Diagram
 
