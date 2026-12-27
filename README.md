@@ -252,8 +252,7 @@ Deploy the application to Amazon EKS
 Once the Jenkins CI/CD pipeline completes successfully, Jenkins applies the Kubernetes Deployment and Service manifests to the EKS cluster.
 
 The following files are used:
-kubernetes/
-├── deploy.yml
+kubernetes/deploy.yml
 
 Deployment configuration
 
