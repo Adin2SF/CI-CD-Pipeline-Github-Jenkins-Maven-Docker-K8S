@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: maven-web-app
-          image: IMAGE_PLACEHOLDER
+          image: alphanov/mavenwebapp
           imagePullPolicy: Always
           ports:
             - name: http
