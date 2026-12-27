@@ -248,40 +248,52 @@ The Jenkins pipeline automates the application build, containerization, image pu
 
 ### 11. Access the Deployed Application
 
-Once the Kubernetes deployment and LoadBalancer service are available, retrieve the service endpoint:
+Deploy the application to Amazon EKS
+Once the Jenkins CI/CD pipeline completes successfully, Jenkins applies the Kubernetes Deployment and Service manifests to the EKS cluster.
 
-```bash
-kubectl get svc
-```
+The following files are used:
+kubernetes/
+├── deploy.yml
 
-Open the LoadBalancer endpoint in a browser:
+Deployment configuration
 
-```text
-http://<LOADBALANCER-ENDPOINT>/<CONTEXT-PATH>
-```
+The deployment.yaml file defines the application deployment.
+- Deployment name: maven-web-app
+- Replicas: 2
+- Container port: 8080
+- Container image: alphanov/mavenwebapp (substituted by the Jenkins pipeline)
+The Deployment creates two application Pods in the Kubernetes cluster. 
+GitHub
 
-The application should now be accessible through the Kubernetes LoadBalancer service.
+Service configuration
 
----
+The service.yaml file exposes the application outside the Kubernetes cluster.
+- Service type: LoadBalancer
+- Service port: 80
+- Target port: 8080
+- Service name: maven-web-app
+The LoadBalancer forwards incoming HTTP traffic on port 80 to the application running on port 8080 inside the Pods. 
+GitHub
 
-## Cleanup and AWS Cost Management
+Verify the Kubernetes deployment
+Connect to the Jenkins server through MobaXterm and execute the following commands.
 
-After completing the exercise, remove the Kubernetes application resources:
+Check running Pods: kubectl get pods
+Check Kubernetes Services: kubectl get svc
+Wait until the LoadBalancer Service displays an external address under EXTERNAL-IP.
 
-```bash
-kubectl delete -f kubernetes/
-```
+Retrieve the LoadBalancer DNS
+1. Open the AWS Management Console.
+2. Navigate to EC2 → Load Balancers.
+3. Locate the LoadBalancer created for the Kubernetes Service.
+4. Copy its DNS name.
+5. Verify that the LoadBalancer is active and its security configuration permits HTTP traffic on port 80.
 
-Delete the EKS cluster:
-
-```bash
-eksctl delete cluster \
-  --name adi-cluster \
-  --region ap-south-1
-```
+Access the application
+Open the LoadBalancer DNS name in your browser:
+http://<LOADBALANCER-DNS>
 
 Terminate the EC2 instances if they are no longer required.
-
 Also check for remaining AWS resources such as:
 
 - Load Balancers
