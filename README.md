@@ -271,6 +271,7 @@ The service.yaml file exposes the application outside the Kubernetes cluster.
 - Service port: 80
 - Target port: 8080
 - Service name: maven-web-app
+
 The LoadBalancer forwards incoming HTTP traffic on port 80 to the application running on port 8080 inside the Pods. 
 
 Verify the Kubernetes deployment
