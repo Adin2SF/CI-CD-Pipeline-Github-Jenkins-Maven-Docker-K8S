@@ -261,8 +261,8 @@ The deployment.yaml file defines the application deployment.
 - Replicas: 2
 - Container port: 8080
 - Container image: alphanov/mavenwebapp (substituted by the Jenkins pipeline)
+
 The Deployment creates two application Pods in the Kubernetes cluster. 
-GitHub
 
 Service configuration
 
@@ -272,7 +272,6 @@ The service.yaml file exposes the application outside the Kubernetes cluster.
 - Target port: 8080
 - Service name: maven-web-app
 The LoadBalancer forwards incoming HTTP traffic on port 80 to the application running on port 8080 inside the Pods. 
-GitHub
 
 Verify the Kubernetes deployment
 Connect to the Jenkins server through MobaXterm and execute the following commands.
